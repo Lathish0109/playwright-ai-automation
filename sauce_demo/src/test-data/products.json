@@ -1,0 +1,12 @@
+{
+  "catalog": [
+    { "handle": "flower-print-jeans", "title": "Black heels", "price": 45.0, "available": true, "variants": { "Size": ["S", "M", "L"], "Color": ["Red"] } },
+    { "handle": "bronze-sandals", "title": "Bronze sandals", "price": 39.99, "available": true },
+    { "handle": "brown-shades", "title": "Brown Shades", "price": 20.0, "available": false },
+    { "handle": "grey-jacket", "title": "Grey jacket", "price": 55.0, "available": true },
+    { "handle": "noir-jacket", "title": "Noir jacket", "price": 60.0, "available": true, "variants": { "Size": ["S", "M", "L"], "Color": ["Blue", "Red"] } },
+    { "handle": "striped-top", "title": "Striped top", "price": 50.0, "available": true },
+    { "handle": "white-sandals", "title": "White sandals", "price": 25.0, "available": false }
+  ],
+  "homepageFeatured": ["Grey jacket", "Noir jacket", "Striped top"]
+}
