@@ -18,7 +18,12 @@ export default defineConfig({
   forbidOnly: isCI,
   retries: isCI ? 2 : 1,
   workers: Number(process.env.WORKERS ?? 2),
-  reporter: [['list'], ['html', { open: 'never', outputFolder: 'playwright-report' }]],
+  reporter: [
+    ['list'],
+    ['html', { open: 'never', outputFolder: 'playwright-report' }],
+    // Shows each failed test as an annotation on the GitHub Actions run page
+    ...(isCI ? [['github'] as const] : []),
+  ],
   outputDir: 'test-results',
   use: {
     baseURL: process.env.BASE_URL ?? 'https://sauce-demo.myshopify.com',

@@ -5,8 +5,8 @@
 | **Application** | https://sauce-demo.myshopify.com (Shopify storefront, "Simple" theme) |
 | **Version / date** | Cycle 1 – 11 Dec 2026 |
 | **Author** | Lathish (QA) |
-| **Test cases** | [Sauce_Demo_Test_Cases.xlsx](Sauce_Demo_Test_Cases.xlsx) (Google Sheet) |
-| **Defects** | [Sauce_Demo_Bug_Report.docx](Sauce_Demo_Bug_Report.docx) (Google Doc) |
+| **Test cases** | [Sauce_Demo_Test_Cases.xlsx](Sauce_Demo_Test_Cases.xlsx) · [Google Sheet](https://docs.google.com/spreadsheets/d/1r71psnIsAPH98EdfN-u4YGYgBJXY8goedEBuEpl7fXs/edit) |
+| **Defects** | [Sauce_Demo_Bug_Report.docx](Sauce_Demo_Bug_Report.docx) · [Google Doc](https://docs.google.com/document/d/18vTFpfAT5vZPsrCvmVHAnpN63mvZXnMTPteiuDiyGHs/edit) |
 
 ## 1. Objective
 Verify that a shopper can browse, search, manage a cart and place an order on the Sauce Demo store, and build a maintainable Playwright + TypeScript regression suite that runs on every change and nightly.

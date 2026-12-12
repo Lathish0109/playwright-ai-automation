@@ -13,6 +13,15 @@ End-to-end test automation for the [Sauce Demo Shopify store](https://sauce-demo
 - **Accessibility:** axe-core WCAG 2.1 AA scans
 - **CI:** GitHub Actions runs smoke tests on PRs and full regression nightly, and uploads the HTML report
 
+## QA documents
+| Document | Live version | Copy in this repo |
+|---|---|---|
+| Test cases (scenarios, cases, traceability, summary) | [Google Sheet](https://docs.google.com/spreadsheets/d/1r71psnIsAPH98EdfN-u4YGYgBJXY8goedEBuEpl7fXs/edit) | [Sauce_Demo_Test_Cases.xlsx](docs/Sauce_Demo_Test_Cases.xlsx) |
+| Bug report (5 defects with evidence) | [Google Doc](https://docs.google.com/document/d/18vTFpfAT5vZPsrCvmVHAnpN63mvZXnMTPteiuDiyGHs/edit) | [Sauce_Demo_Bug_Report.docx](docs/Sauce_Demo_Bug_Report.docx) |
+| Test plan | - | [test-plan.md](docs/test-plan.md) |
+
+The Google files are the maintained versions; the repo copies are snapshots taken at each release.
+
 ## Project structure
 ```
 sauce_demo/
