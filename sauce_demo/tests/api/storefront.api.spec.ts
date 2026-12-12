@@ -1,6 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { StorefrontApi } from '../../src/api/StorefrontApi';
-import { products } from '../../src/test-data/testData';
+import { products, variantIdOf } from '../../src/test-data/testData';
+import { requestWithRetry } from '../../src/utils/rateLimit';
 import { bug } from '../../src/utils/knownBugs';
 
 test.describe('Storefront API', { tag: '@api' }, () => {
@@ -25,6 +26,9 @@ test.describe('Storefront API', { tag: '@api' }, () => {
       const list = await new StorefrontApi(request).getProducts();
       for (const expected of products) {
         const actual = list.find((p) => p.handle === expected.handle)!;
+        expect
+          .soft(actual.variants.map((v) => v.id).sort(), `${expected.title} variant ids`)
+          .toEqual(Object.values(expected.variantIds).sort());
         expect.soft(Number(actual.variants[0].price), `${expected.title} price`).toBe(expected.price);
         expect
           .soft(
@@ -60,8 +64,8 @@ test.describe('Storefront API', { tag: '@api' }, () => {
     async ({ request }) => {
       test.fail(); // Known defect BUG-001
       const api = new StorefrontApi(request);
-      const id = await api.variantId('brown-shades');
-      const res = await request.post('/cart/add.js', { form: { id, quantity: 1 } });
+      const id = variantIdOf('brown-shades');
+      const res = await requestWithRetry(() => request.post('/cart/add.js', { form: { id, quantity: 1 } }));
       expect.soft(res.status(), 'add sold-out item').toBe(422);
       expect((await api.getCart()).item_count, 'items in cart').toBe(0);
     },
@@ -71,7 +75,7 @@ test.describe('Storefront API', { tag: '@api' }, () => {
     'TC_API_005 - Unknown product handle returns 404',
     { tag: ['@regression', '@P3'] },
     async ({ request }) => {
-      const res = await request.get('/products/does-not-exist-xyz.json');
+      const res = await requestWithRetry(() => request.get('/products/does-not-exist-xyz.json'));
       expect(res.status()).toBe(404);
     },
   );

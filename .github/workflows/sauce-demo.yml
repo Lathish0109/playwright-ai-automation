@@ -22,13 +22,13 @@ concurrency:
 jobs:
   test:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: sauce_demo
     env:
       BASE_URL: https://sauce-demo.myshopify.com
-      WORKERS: 2
+      WORKERS: 1 # the store throttles GitHub's shared IPs harder than a home connection
     steps:
       - uses: actions/checkout@v4
 

@@ -1,7 +1,7 @@
 import type { APIResponse, Page, Response } from '@playwright/test';
 
 const MAX_ATTEMPTS = 3;
-const MAX_WAIT_SECONDS = 30;
+const MAX_WAIT_SECONDS = 65; // the store asks for up to 60 seconds
 
 function retryAfterSeconds(headers: Record<string, string>): number {
   const value = Number(headers['retry-after']);

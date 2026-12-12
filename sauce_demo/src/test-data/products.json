@@ -1,12 +1,83 @@
 {
   "catalog": [
-    { "handle": "flower-print-jeans", "title": "Black heels", "price": 45.0, "available": true, "variants": { "Size": ["S", "M", "L"], "Color": ["Red"] } },
-    { "handle": "bronze-sandals", "title": "Bronze sandals", "price": 39.99, "available": true },
-    { "handle": "brown-shades", "title": "Brown Shades", "price": 20.0, "available": false },
-    { "handle": "grey-jacket", "title": "Grey jacket", "price": 55.0, "available": true },
-    { "handle": "noir-jacket", "title": "Noir jacket", "price": 60.0, "available": true, "variants": { "Size": ["S", "M", "L"], "Color": ["Blue", "Red"] } },
-    { "handle": "striped-top", "title": "Striped top", "price": 50.0, "available": true },
-    { "handle": "white-sandals", "title": "White sandals", "price": 25.0, "available": false }
+    {
+      "handle": "flower-print-jeans",
+      "title": "Black heels",
+      "price": 45.0,
+      "available": true,
+      "variants": {
+        "Size": ["S", "M", "L"],
+        "Color": ["Red"]
+      },
+      "variantIds": {
+        "S / Red": 611942549,
+        "M / Red": 7176066113,
+        "L / Red": 7176066241
+      }
+    },
+    {
+      "handle": "bronze-sandals",
+      "title": "Bronze sandals",
+      "price": 39.99,
+      "available": true,
+      "variantIds": {
+        "default": 611931337
+      }
+    },
+    {
+      "handle": "brown-shades",
+      "title": "Brown Shades",
+      "price": 20.0,
+      "available": false,
+      "variantIds": {
+        "default": 1063105029
+      }
+    },
+    {
+      "handle": "grey-jacket",
+      "title": "Grey jacket",
+      "price": 55.0,
+      "available": true,
+      "variantIds": {
+        "default": 611945025
+      }
+    },
+    {
+      "handle": "noir-jacket",
+      "title": "Noir jacket",
+      "price": 60.0,
+      "available": true,
+      "variants": {
+        "Size": ["S", "M", "L"],
+        "Color": ["Blue", "Red"]
+      },
+      "variantIds": {
+        "S / Blue": 611952521,
+        "M / Blue": 7295557889,
+        "L / Blue": 7295558017,
+        "S / Red": 7805229441,
+        "M / Red": 7805236929,
+        "L / Red": 7805238401
+      }
+    },
+    {
+      "handle": "striped-top",
+      "title": "Striped top",
+      "price": 50.0,
+      "available": true,
+      "variantIds": {
+        "default": 611951029
+      }
+    },
+    {
+      "handle": "white-sandals",
+      "title": "White sandals",
+      "price": 25.0,
+      "available": false,
+      "variantIds": {
+        "default": 611940609
+      }
+    }
   ],
   "homepageFeatured": ["Grey jacket", "Noir jacket", "Striped top"]
 }

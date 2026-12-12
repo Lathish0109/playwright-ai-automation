@@ -1,4 +1,5 @@
 import { test, expect } from '../../src/fixtures/test-fixtures';
+import { requestWithRetry } from '../../src/utils/rateLimit';
 
 test.describe('Content pages', { tag: '@content' }, () => {
   test(
@@ -28,7 +29,7 @@ test.describe('Content pages', { tag: '@content' }, () => {
     'TC_CONT_003 - Blog RSS feed is valid Atom XML',
     { tag: ['@regression', '@P4'] },
     async ({ request }) => {
-      const response = await request.get('/blogs/news.atom');
+      const response = await requestWithRetry(() => request.get('/blogs/news.atom'));
       expect(response.status()).toBe(200);
       expect(response.headers()['content-type']).toMatch(/xml/);
       expect(await response.text()).toContain('<feed');

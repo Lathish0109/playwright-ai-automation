@@ -6,6 +6,8 @@ export interface ProductData {
   price: number;
   available: boolean;
   variants?: Record<string, string[]>;
+  /** Shopify variant ids, keyed by options ("M / Red") or "default". */
+  variantIds: Record<string, number | undefined>;
 }
 
 export const products = productsJson.catalog as ProductData[];
@@ -15,6 +17,14 @@ export const productByTitle = (title: string): ProductData => {
   const product = products.find((p) => p.title === title);
   if (!product) throw new Error(`Unknown product in test data: ${title}`);
   return product;
+};
+
+/** Variant id from test data, so cart setup needs no product lookup (the store throttles those). */
+export const variantIdOf = (handle: string, options: string[] = []): number => {
+  const key = options.length ? options.join(' / ') : 'default';
+  const id = products.find((p) => p.handle === handle)?.variantIds[key];
+  if (!id) throw new Error(`No variant id in test data for ${handle} (${key})`);
+  return id;
 };
 
 export const availableProducts = products.filter((p) => p.available);

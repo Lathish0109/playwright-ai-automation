@@ -12,7 +12,8 @@ const isCI = !!process.env.CI;
  */
 export default defineConfig({
   testDir: './tests',
-  timeout: 60_000,
+  // Leaves room to wait out a 60s rate-limit pause and still finish the test
+  timeout: isCI ? 240_000 : 150_000,
   expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: isCI,

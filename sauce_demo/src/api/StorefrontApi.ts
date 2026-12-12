@@ -1,4 +1,5 @@
 import { expect, type APIRequestContext } from '@playwright/test';
+import { variantIdOf } from '../test-data/testData';
 import { requestWithRetry } from '../utils/rateLimit';
 
 export interface Variant {
@@ -46,24 +47,8 @@ export class StorefrontApi {
     return (await res.json()).products;
   }
 
-  async getProduct(handle: string): Promise<Product> {
-    const res = await requestWithRetry(() => this.request.get(`/products/${handle}.json`));
-    expect(res.status(), `GET /products/${handle}.json`).toBe(200);
-    return (await res.json()).product;
-  }
-
-  /** Finds a variant id, optionally matching option values such as ['M', 'Red']. */
-  async variantId(handle: string, options: string[] = []): Promise<number> {
-    const product = await this.getProduct(handle);
-    const variant = product.variants.find((v) =>
-      options.every((o, i) => (i === 0 ? v.option1 : v.option2) === o),
-    );
-    if (!variant) throw new Error(`No variant of ${handle} matching ${options.join(' / ')}`);
-    return variant.id;
-  }
-
   async addToCart(handle: string, quantity = 1, options: string[] = []): Promise<void> {
-    const id = await this.variantId(handle, options);
+    const id = variantIdOf(handle, options);
     const res = await requestWithRetry(() => this.request.post('/cart/add.js', { form: { id, quantity } }));
     expect(res.status(), `POST /cart/add.js (${handle})`).toBe(200);
   }
