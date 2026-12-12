@@ -1,35 +1,42 @@
 import type { APIResponse, Page, Response } from '@playwright/test';
 
-const MAX_ATTEMPTS = 3;
-const MAX_WAIT_SECONDS = 65; // the store asks for up to 60 seconds
-
-function retryAfterSeconds(headers: Record<string, string>): number {
-  const value = Number(headers['retry-after']);
-  return Number.isFinite(value) && value > 0 ? Math.min(value, MAX_WAIT_SECONDS) : 10;
-}
+/**
+ * The Shopify store answers HTTP 429 when it receives too many requests.
+ * Retry-After is sometimes missing or too short for the block to clear, so we wait
+ * for whichever is longer: the store's value or our own growing delay.
+ */
+const BACKOFF_SECONDS = [15, 30, 60, 60];
+const MAX_WAIT_SECONDS = 65;
 
 const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-/**
- * The Shopify store answers HTTP 429 when it receives too many requests.
- * This navigates and, if throttled, waits for the Retry-After period and tries again.
- */
-export async function gotoWithRetry(page: Page, url: string): Promise<Response | null> {
-  let response: Response | null = null;
-  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt++) {
-    response = await page.goto(url, { waitUntil: 'domcontentloaded' });
+async function withBackoff<T extends Response | APIResponse | null>(
+  what: string,
+  call: () => Promise<T>,
+): Promise<T> {
+  const seen: string[] = [];
+  for (let attempt = 0; ; attempt++) {
+    const response = await call();
     if (response?.status() !== 429) return response;
-    await sleep(retryAfterSeconds(response.headers()) * 1000);
+    const retryAfter = response.headers()['retry-after'];
+    seen.push(retryAfter ?? 'none');
+    if (attempt >= BACKOFF_SECONDS.length) {
+      throw new Error(
+        `Rate limited by the store (HTTP 429), not a site defect: ${what}. ` +
+          `Gave up after ${attempt + 1} attempts; Retry-After values: ${seen.join(', ')}`,
+      );
+    }
+    const wait = Math.max(Number(retryAfter) || 0, BACKOFF_SECONDS[attempt]);
+    await sleep(Math.min(wait, MAX_WAIT_SECONDS) * 1000);
   }
-  throw new Error(`Still rate limited (HTTP 429) after ${MAX_ATTEMPTS} attempts: ${url}`);
 }
 
-/** Same idea for API calls made through Playwright's request context. */
-export async function requestWithRetry(call: () => Promise<APIResponse>): Promise<APIResponse> {
-  let response = await call();
-  for (let attempt = 2; attempt <= MAX_ATTEMPTS && response.status() === 429; attempt++) {
-    await sleep(retryAfterSeconds(response.headers()) * 1000);
-    response = await call();
-  }
-  return response;
+/** Opens a page, waiting and retrying if the store throttles us. */
+export function gotoWithRetry(page: Page, url: string): Promise<Response | null> {
+  return withBackoff(url, () => page.goto(url, { waitUntil: 'domcontentloaded' }));
+}
+
+/** Same for API calls made through Playwright's request context. */
+export function requestWithRetry(call: () => Promise<APIResponse>): Promise<APIResponse> {
+  return withBackoff('API request', call);
 }

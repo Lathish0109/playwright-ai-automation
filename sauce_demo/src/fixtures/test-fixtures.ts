@@ -17,7 +17,11 @@ import { StorefrontApi } from '../api/StorefrontApi';
 export const AUTH_FILE = path.resolve(__dirname, '../../.auth/customer.json');
 export const hasSavedLogin = () => fs.existsSync(AUTH_FILE);
 
+/** Pause before each test, in ms. Set on CI to stay under the store's rate limit. */
+const PACE_MS = Number(process.env.PACE_MS ?? 0);
+
 type Pages = {
+  pace: void;
   homePage: HomePage;
   catalogPage: CatalogPage;
   productPage: ProductPage;
@@ -34,6 +38,13 @@ type Pages = {
 };
 
 export const test = base.extend<Pages>({
+  pace: [
+    async ({}, use) => {
+      if (PACE_MS) await new Promise((resolve) => setTimeout(resolve, PACE_MS));
+      await use();
+    },
+    { auto: true },
+  ],
   homePage: async ({ page }, use) => use(new HomePage(page)),
   catalogPage: async ({ page }, use) => use(new CatalogPage(page)),
   productPage: async ({ page }, use) => use(new ProductPage(page)),
